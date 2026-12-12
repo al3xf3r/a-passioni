@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Camera, Heart, Users } from "lucide-react";
 import HeroCarousel from "@/components/HeroCarousel";
+import HistoryTimeline from "@/components/HistoryTimeline";
+import MobileCtaBar from "@/components/MobileCtaBar";
 
 export const metadata: Metadata = {
   title: "A Passioni – Rappresentazione della Passione di Cristo a Francavilla di Sicilia",
@@ -132,6 +134,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      <HistoryTimeline
+        tag="La nostra storia"
+        title="Dal 1790 a oggi,"
+        titleItalic="un'edizione alla volta"
+        steps={[
+          { year: "1790", text: "Le prime testimonianze della Sacra Rappresentazione a Francavilla di Sicilia." },
+          { year: "1985", text: "Le edizioni storiche raccontate dall'archivio fotografico." },
+          { year: "2023", text: "Nasce l'Associazione A Passioni per custodire la tradizione." },
+          { year: "2027", text: "21 marzo, ore 15:00. Il prossimo appuntamento." },
+        ]}
+      />
+
       {/* ─── YOUTUBE ────────────────────────────────────────────── */}
       <section style={{ padding: "var(--section-py-sm) 0", background: "var(--color-bg-alt)" }}>
         <div className="container">
@@ -238,14 +252,9 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }} className="grid-photos-4">
-              {[
-                "/images/galleria/uno.webp",
-                "/images/galleria/due.webp",
-                "/images/galleria/tre.webp",
-                "/images/galleria/quattro.webp",
-              ].map((src, i) => (
-                <div key={i} style={{ aspectRatio: "4/3", position: "relative", borderRadius: 8, overflow: "hidden" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+              {["/images/galleria/uno.webp", "/images/galleria/due.webp", "/images/galleria/tre.webp", "/images/galleria/quattro.webp"].map((src, i) => (
+                <div key={i} style={{ gridColumn: i === 0 ? "span 3" : "span 1", aspectRatio: i === 0 ? "16/10" : "1/1", position: "relative", borderRadius: 8, overflow: "hidden" }}>
                   <Image src={src} alt={`Galleria ${i + 1}`} fill
                     sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
                 </div>
@@ -255,6 +264,7 @@ export default function HomePage() {
         </div>
       </section>
 
+    <MobileCtaBar label1="Scopri l'evento" label2="Galleria" href1="/eventi/sacra-rappresentazione" href2="/galleria" />
     </>
   );
 }

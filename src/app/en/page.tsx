@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Camera, Heart, Users } from "lucide-react";
 import HeroCarouselEN from "@/components/en/HeroCarouselEN";
+import HistoryTimeline from "@/components/HistoryTimeline";
+import MobileCtaBar from "@/components/MobileCtaBar";
 
 export const metadata: Metadata = {
   title: "A Passioni – Passion of Christ in Francavilla di Sicilia",
@@ -104,6 +106,18 @@ export default function ENHomePage() {
         </div>
       </section>
 
+      <HistoryTimeline
+        tag="Our story"
+        title="From 1790 to today,"
+        titleItalic="one edition at a time"
+        steps={[
+          { year: "1790", text: "The first records of the Sacred Representation in Francavilla di Sicilia." },
+          { year: "1985", text: "The historic editions told by the photo archive." },
+          { year: "2023", text: "The A Passioni Association is founded to preserve the tradition." },
+          { year: "2027", text: "21 March, 3:00 PM. The next appointment." },
+        ]}
+      />
+
       {/* VIDEO */}
       <section style={{ padding: "var(--section-py-sm) 0", background: "var(--color-bg-alt)" }}>
         <div className="container">
@@ -173,9 +187,9 @@ export default function ENHomePage() {
                 ))}
               </div>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }} className="grid-photos-4">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
               {["/images/galleria/uno.webp", "/images/galleria/due.webp", "/images/galleria/tre.webp", "/images/galleria/quattro.webp"].map((src, i) => (
-                <div key={i} style={{ aspectRatio: "4/3", position: "relative", borderRadius: 8, overflow: "hidden" }}>
+                <div key={i} style={{ gridColumn: i === 0 ? "span 3" : "span 1", aspectRatio: i === 0 ? "16/10" : "1/1", position: "relative", borderRadius: 8, overflow: "hidden" }}>
                   <Image src={src} alt={`Gallery ${i + 1}`} fill
                     sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
                 </div>
@@ -185,6 +199,7 @@ export default function ENHomePage() {
         </div>
       </section>
 
+    <MobileCtaBar label1="Discover the event" label2="Gallery" href1="/en/eventi/sacra-rappresentazione" href2="/en/galleria" />
     </>
   );
 }
