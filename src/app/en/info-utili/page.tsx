@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { ExternalLink, MapPin, Utensils, BedDouble } from "lucide-react";
 
-export const metadata: Metadata = { title: "Useful Info", description: "Where to eat and sleep in Francavilla di Sicilia during the Sacred Representation. Recommended restaurants, bars and accommodation." };
+export const metadata: Metadata = {
+  alternates: pageAlternates("/info-utili", "en"), title: "Useful Info", description: "Where to eat and sleep in Francavilla di Sicilia during the Sacred Representation. Recommended restaurants, bars and accommodation." };
 
 const bars = [
   { name: "Crema & Cioccolato", address: "Via Roma, 101, 98034 Francavilla di Sicilia ME", maps: "https://g.co/kgs/AWQ5rmp" },

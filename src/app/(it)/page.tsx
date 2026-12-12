@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+import { EventJsonLd } from "@/components/JsonLd";
+import YouTubeLite from "@/components/YouTubeLite";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Camera, Heart, Users } from "lucide-react";
@@ -7,7 +10,8 @@ import HistoryTimeline from "@/components/HistoryTimeline";
 import MobileCtaBar from "@/components/MobileCtaBar";
 
 export const metadata: Metadata = {
-  title: "A Passioni – Rappresentazione della Passione di Cristo a Francavilla di Sicilia",
+  alternates: pageAlternates("/"),
+  title: { absolute: "A Passioni · Rappresentazione della Passione di Cristo a Francavilla di Sicilia" },
   description:
     "A Passioni è l'associazione che celebra la Passione di Cristo a Francavilla di Sicilia. Scopri eventi, tradizioni e archivio fotografico.",
 };
@@ -41,7 +45,7 @@ const events = [
   },
   {
     title: "Passione d'Estate",
-    date: "Estate 2025",
+    date: "Ogni estate",
     description:
       'Un percorso esperienziale in tre momenti: "U frittu nto coppu", "U Cunta Storie" e la Rappresentazione della Passione con proiezioni video.',
     href: "/eventi/passione-destate",
@@ -72,6 +76,7 @@ export default function HomePage() {
     <>
       {/* ─── HERO ──────────────────────────────────────────────── */}
       <HeroCarousel />
+      <EventJsonLd lang="it" />
 
       {/* ─── CHI SIAMO ─────────────────────────────────────────── */}
       <section style={{ padding: "var(--section-py) 0", background: "var(--color-bg)" }}>
@@ -153,15 +158,7 @@ export default function HomePage() {
             <span className="section-tag">Video</span>
             <h2>La Rappresentazione in immagini</h2>
           </div>
-          <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: 16, overflow: "hidden", boxShadow: "var(--shadow-xl)" }}>
-            <iframe
-              src="https://www.youtube.com/embed/HP3MLFuIrDs?si=x42fnSZf2oL2kj6g"
-              title="Rappresentazione della Passione di Cristo – A Passioni"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
-            />
-          </div>
+          <YouTubeLite id="HP3MLFuIrDs" title="Rappresentazione della Passione di Cristo, A Passioni" playLabel="Riproduci il video" />
           <div style={{ textAlign: "center", marginTop: 32 }}>
             <a
               href="https://www.youtube.com/@AssociazioneaPASSIONI"
@@ -230,7 +227,7 @@ export default function HomePage() {
               </span>
               <h2 style={{ color: "white", marginBottom: 20 }}>Oltre quattro decenni di storia</h2>
               <p style={{ color: "rgba(255,255,255,0.65)", marginBottom: 36, lineHeight: 1.75 }}>
-                Dalle edizioni storiche del 1985 e 1987 alle rappresentazioni moderne del 2023, 2024 e 2025. Un archivio fotografico che racconta l&apos;evoluzione di una tradizione secolare attraverso volti, costumi e luoghi.
+                Dalle edizioni storiche del 1985 e 1987 alle rappresentazioni moderne dal 2023 al 2026. Un archivio fotografico che racconta l&apos;evoluzione di una tradizione secolare attraverso volti, costumi e luoghi.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 {galleryYears.map(({ year, href }) => (

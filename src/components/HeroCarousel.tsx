@@ -1,4 +1,5 @@
 import HeroEditorial from "@/components/HeroEditorial";
+import { NEXT_EVENT } from "@/lib/event";
 
 export default function HeroCarousel() {
   return (
@@ -13,7 +14,11 @@ export default function HeroCarousel() {
         href1: "/eventi/sacra-rappresentazione",
         href2: "/galleria",
         next: "Prossimo evento",
-        dateLabel: "21 marzo 2027, ore 15:00",
+        dateLabel: NEXT_EVENT.labelIt,
+        liveLabel: "In corso",
+        liveText: "La Passione è in corso nel borgo antico",
+        afterLabel: "Grazie a tutti",
+        afterText: "Vi aspettiamo alla prossima edizione",
         units: ["giorni", "ore", "min", "sec"],
         alt: "Croce della Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia",
       }}

@@ -23,6 +23,8 @@ const navItems = [
       { label: "Galleria 1990", href: "/galleria/1990" },
       { label: "Galleria 2023", href: "/galleria/2023" },
       { label: "Galleria 2024", href: "/galleria/2024" },
+      { label: "Galleria 2025", href: "/galleria/2025" },
+      { label: "Galleria 2026", href: "/galleria/2026" },
     ],
   },
   { label: "Info utili", href: "/info-utili" },

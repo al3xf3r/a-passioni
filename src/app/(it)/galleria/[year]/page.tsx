@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CloudinaryGallery from "@/components/CloudinaryGallery";
@@ -14,8 +15,9 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { year } = await params;
   return {
+    alternates: pageAlternates(`/galleria/${year}`),
     title: `Galleria Fotografica ${year}`,
-    description: `Archivio fotografico della Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia – edizione ${year}.`,
+    description: `Archivio fotografico della Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia, edizione ${year}.`,
   };
 }
 
@@ -38,7 +40,7 @@ export default async function GalleriaYearPage(
               <span>{year}</span>
             </nav>
             <h1>Galleria {year}</h1>
-            <p>Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia – edizione {year}.</p>
+            <p>Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia, edizione {year}.</p>
           </div>
         </div>
       </div>

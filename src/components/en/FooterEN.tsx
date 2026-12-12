@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import MadeByHash42 from "@/components/MadeByHash42";
 
 function FacebookIcon() {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>;
@@ -17,7 +18,7 @@ export default function FooterEN() {
   const year = new Date().getFullYear();
   return (
     <footer>
-      {/* CTA — white bg, teal text & button */}
+      {/* CTA: white bg, teal text & button */}
       <div style={{ background: "white", borderTop: "1px solid #e8e4df", padding: "56px 0" }}>
         <div className="container" style={{ textAlign: "center" }}>
           <h2 style={{ color: TEAL, marginBottom: 16 }}>Stay updated</h2>
@@ -84,12 +85,10 @@ export default function FooterEN() {
             </div>
           </div>
 
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.15)", marginTop: 40, padding: "20px 0", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <MadeByHash42 label="Crafted by" href="https://hash42.xyz" />
+
+          <div style={{ borderTop: "1px solid rgba(255,255,255,0.15)", marginTop: 28, padding: "20px 0", display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap", gap: 12 }}>
             <p style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", margin: 0 }}>&copy; {year} Associazione A Passioni. All rights reserved.</p>
-            <p style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", margin: 0 }}>
-              Built by{" "}
-              <a href="https://hash42.xyz" target="_blank" rel="noopener noreferrer" style={{ color: "white", textDecoration: "none", fontWeight: 500 }}>Hash42 Labs</a>
-            </p>
           </div>
         </div>
       </div>

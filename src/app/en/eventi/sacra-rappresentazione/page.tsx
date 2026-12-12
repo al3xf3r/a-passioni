@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+import { EventJsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/eventi/sacra-rappresentazione", "en"),
   title: "Representation of the Passion of Christ",
   description: "The centuries-old history of the Sacred Representation of the Passion of Christ in Francavilla di Sicilia, from 1790 to today.",
 };
@@ -19,12 +22,13 @@ const timeline = [
 const edizioni = [
   "1790","1865","1874","1886","1892","1901","1908","1915","1922",
   "1931","1937","1938","1957","1962","1985","1987","1990","2000",
-  "2002","2014","2015","2017","2019","2023","2024",
+  "2002","2014","2015","2017","2019","2023","2024","2025","2026",
 ];
 
 export default function SacraRappresentazioneENPage() {
   return (
     <>
+      <EventJsonLd lang="en" />
       <div className="page-hero">
         <div className="container">
           <div className="page-hero-inner">
@@ -40,7 +44,7 @@ export default function SacraRappresentazioneENPage() {
       </div>
 
       <div style={{ position: "relative", aspectRatio: "21/8", overflow: "hidden" }}>
-        <Image src="/images/l5.webp" alt="Representation of the Passion of Christ" fill
+        <Image src="/images/l5-en.webp" alt="Representation of the Passion of Christ" fill
           sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 30%" }} priority />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.4))" }} />
       </div>
@@ -86,7 +90,7 @@ export default function SacraRappresentazioneENPage() {
                 <Image src="/images/galleria/cinque.webp" alt="The community of Francavilla" fill sizes="(max-width: 768px) 100vw, 60vw" style={{ objectFit: "cover" }} />
               </div>
 
-              <p>This is the format in which the Sacred Representation has been staged in 2015, 2017, 2019, 2023, 2024. From 2017 it was moved to Palm Sunday, and in 2023 the Association <strong>&ldquo;a Passioni&rdquo;</strong> was founded.</p>
+              <p>This is the format in which the Sacred Representation has been staged in 2015, 2017, 2019 and every year since 2023. From 2017 it was moved to Palm Sunday, and in 2023 the Association <strong>&ldquo;a Passioni&rdquo;</strong> was founded.</p>
 
               <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", margin: "32px 0" }}>
                 <Image src="/images/w.webp" alt="The Representation" fill sizes="(max-width: 768px) 100vw, 60vw" style={{ objectFit: "cover" }} />
@@ -124,7 +128,7 @@ export default function SacraRappresentazioneENPage() {
               <Link href="/en/galleria" style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 20px", background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))", borderRadius: 12, color: "white", textDecoration: "none" }}>
                 <Camera size={18} />
                 <div>
-                  <div style={{ fontSize: "0.75rem", opacity: 0.8, marginBottom: 1 }}>From 1985 to 2024</div>
+                  <div style={{ fontSize: "0.75rem", opacity: 0.8, marginBottom: 1 }}>From 1985 to 2026</div>
                   <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>Photo Archive</div>
                 </div>
                 <ArrowRight size={15} style={{ marginLeft: "auto" }} />

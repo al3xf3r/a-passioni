@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Download, Music } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "A Passioni in Musica – Concorso",
+  alternates: pageAlternates("/eventi/concorso"),
+  title: "A Passioni in Musica, il concorso",
   description:
     "Un concorso musicale aperto a compositori e musicisti per creare le musiche ufficiali della Sacra Rappresentazione della Passione di Cristo di Francavilla di Sicilia.",
 };

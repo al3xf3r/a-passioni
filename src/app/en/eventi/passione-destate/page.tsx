@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/eventi/passione-destate", "en"),
   title: "Summer Passion",
-  description: "On 3 August 2025, \"Apericena c'a Passioni\" returns – an experiential journey between gastronomy, storytelling and spirituality in Francavilla di Sicilia.",
+  description: "Every summer \"Apericena c'a Passioni\" returns: an experiential journey between gastronomy, storytelling and spirituality in Francavilla di Sicilia.",
 };
 
 const momenti = [
@@ -34,16 +36,16 @@ export default function PassioneDestateENPage() {
         <div className="container">
           <div style={{ display: "grid", gap: 64, alignItems: "center", marginBottom: 80 }} className="grid-2col">
             <div>
-              <span className="section-tag">3 August 2025</span>
+              <span className="section-tag">Every summer</span>
               <h2 style={{ marginBottom: 8 }}>Apericena c&apos;a Passioni</h2>
               <div className="section-divider" />
-              <p style={{ marginBottom: 16 }}>On 3 August 2025, an event that celebrates the cultural identity and spiritual heritage of the territory returns.</p>
+              <p style={{ marginBottom: 16 }}>Every summer, an event that celebrates the cultural identity and spiritual heritage of the territory returns.</p>
               <p style={{ marginBottom: 16 }}>Francavilla di Sicilia prepares to welcome one of the most significant evenings of the summer: &ldquo;Apericena c&apos;a Passioni&rdquo;, bringing together gastronomic tradition, collective memory and spirituality.</p>
-              <p style={{ marginBottom: 32 }}>The event will take place from 8:00 PM at the Madonna Gala suburban park, on the banks of the San Paolo river.</p>
+              <p style={{ marginBottom: 32 }}>The event takes place from 8:00 PM at the Madonna Gala suburban park, on the banks of the San Paolo river.</p>
               <div style={{ display: "flex", gap: 24, padding: "20px 24px", background: "white", borderRadius: 12, boxShadow: "var(--shadow-sm)", border: "1px solid var(--color-border)" }}>
                 <div>
-                  <div style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-text-muted)", marginBottom: 4 }}>Date</div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 600, color: "var(--color-dark)" }}>3 August 2025</div>
+                  <div style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-text-muted)", marginBottom: 4 }}>Last edition</div>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 600, color: "var(--color-dark)" }}>2 August 2026</div>
                 </div>
                 <div style={{ width: 1, background: "var(--color-border)" }} />
                 <div>
@@ -101,7 +103,7 @@ export default function PassioneDestateENPage() {
               The event is promoted by the Association &ldquo;A Passioni&rdquo;, with the support of the Municipal Administration of Francavilla di Sicilia and the Pro Loco Pro Francavilla. A collective act of care and enhancement of the territory.
             </p>
             <p style={{ color: "rgba(255,255,255,0.7)", marginTop: 16, fontFamily: "var(--font-display)", fontSize: "1.1rem", fontStyle: "italic" }}>
-              3 August 2025 – An evening to be moved by the power of tradition.
+              An evening to be moved by the power of tradition.
             </p>
           </div>
         </div>

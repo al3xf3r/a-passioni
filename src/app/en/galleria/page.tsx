@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/galleria", "en"),
   title: "Photo Archive",
   description: "The photographic archive of the A Passioni Association: four decades of the Sacred Representation of the Passion of Christ in Francavilla di Sicilia.",
 };

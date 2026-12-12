@@ -1,4 +1,5 @@
 import HeroEditorial from "@/components/HeroEditorial";
+import { NEXT_EVENT } from "@/lib/event";
 
 export default function HeroCarouselEN() {
   return (
@@ -13,7 +14,11 @@ export default function HeroCarouselEN() {
         href1: "/en/eventi/sacra-rappresentazione",
         href2: "/en/galleria",
         next: "Next event",
-        dateLabel: "21 March 2027, 3:00 PM",
+        dateLabel: NEXT_EVENT.labelEn,
+        liveLabel: "Happening now",
+        liveText: "The Passion is taking place in the old town",
+        afterLabel: "Thank you all",
+        afterText: "See you at the next edition",
         units: ["days", "hours", "min", "sec"],
         alt: "Cross of the Passion of Christ Sacred Representation in Francavilla di Sicilia",
       }}

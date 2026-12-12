@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Landmark } from "lucide-react";
 
-export const metadata: Metadata = { title: "Contacts", description: "Contact the A Passioni Association in Francavilla di Sicilia. Phone numbers, email and address." };
+export const metadata: Metadata = {
+  alternates: pageAlternates("/contatti", "en"), title: "Contacts", description: "Contact the A Passioni Association in Francavilla di Sicilia. Phone numbers, email and address." };
 
 const contacts = [
   { icon: <Phone size={20} />, label: "Phone", values: ["+39 348 72 22 126", "+39 393 93 55 516", "+39 393 91 33 663"] },

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+import { EventJsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/eventi/sacra-rappresentazione"),
   title: "Rappresentazione della Passione di Cristo",
   description: "La storia ultra-centenaria della Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia, dal 1790 ad oggi.",
 };
@@ -19,12 +22,13 @@ const timeline = [
 const edizioni = [
   "1790","1865","1874","1886","1892","1901","1908","1915","1922",
   "1931","1937","1938","1957","1962","1985","1987","1990","2000",
-  "2002","2014","2015","2017","2019","2023","2024",
+  "2002","2014","2015","2017","2019","2023","2024","2025","2026",
 ];
 
 export default function SacraRappresentazionePage() {
   return (
     <>
+      <EventJsonLd lang="it" />
       <div className="page-hero">
         <div className="container">
           <div className="page-hero-inner">
@@ -87,7 +91,7 @@ export default function SacraRappresentazionePage() {
                 <Image src="/images/galleria/cinque.webp" alt="La comunità di Francavilla" fill sizes="(max-width: 768px) 100vw, 60vw" style={{ objectFit: "cover" }} />
               </div>
 
-              <p>Ed è questa formula che la Sacra Rappresentazione viene riproposta nel 2015, 2017, 2019, 2023, 2024. Dal 2017 viene spostata alla Domenica delle Palme e nel 2023 viene istituita l&apos;Associazione <strong>&ldquo;a Passioni&rdquo;</strong>.</p>
+              <p>Ed è questa formula che la Sacra Rappresentazione viene riproposta nel 2015, 2017, 2019 e poi ogni anno dal 2023. Dal 2017 viene spostata alla Domenica delle Palme e nel 2023 viene istituita l&apos;Associazione <strong>&ldquo;a Passioni&rdquo;</strong>.</p>
 
               <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", margin: "32px 0" }}>
                 <Image src="/images/w.webp" alt="La Rappresentazione" fill sizes="(max-width: 768px) 100vw, 60vw" style={{ objectFit: "cover" }} />
@@ -126,7 +130,7 @@ export default function SacraRappresentazionePage() {
               <Link href="/galleria" style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 20px", background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))", borderRadius: 12, color: "white", textDecoration: "none" }}>
                 <Camera size={18} />
                 <div>
-                  <div style={{ fontSize: "0.75rem", opacity: 0.8, marginBottom: 1 }}>Dal 1985 al 2024</div>
+                  <div style={{ fontSize: "0.75rem", opacity: 0.8, marginBottom: 1 }}>Dal 1985 al 2026</div>
                   <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>Archivio Fotografico</div>
                 </div>
                 <ArrowRight size={15} style={{ marginLeft: "auto" }} />

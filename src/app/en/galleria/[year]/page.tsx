@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CloudinaryGallery from "@/components/CloudinaryGallery";
@@ -12,8 +13,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ year: string }> }): Promise<Metadata> {
   const { year } = await params;
   return {
+    alternates: pageAlternates(`/galleria/${year}`, "en"),
     title: `Photo Gallery ${year}`,
-    description: `Photographic archive of the Sacred Representation of the Passion of Christ in Francavilla di Sicilia – edition ${year}.`,
+    description: `Photographic archive of the Sacred Representation of the Passion of Christ in Francavilla di Sicilia, edition ${year}.`,
   };
 }
 
@@ -32,7 +34,7 @@ export default async function GalleriaYearENPage({ params }: { params: Promise<{
               <span>{year}</span>
             </nav>
             <h1>Gallery {year}</h1>
-            <p>Sacred Representation of the Passion of Christ in Francavilla di Sicilia – edition {year}.</p>
+            <p>Sacred Representation of the Passion of Christ in Francavilla di Sicilia, edition {year}.</p>
           </div>
         </div>
       </div>

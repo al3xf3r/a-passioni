@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Download, Music } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "A Passioni in Music – Competition",
+  alternates: pageAlternates("/eventi/concorso", "en"),
+  title: "A Passioni in Music, the competition",
   description: "A music competition open to composers and musicians to create the official music for the Sacred Representation of the Passion of Christ in Francavilla di Sicilia.",
 };
 
@@ -30,7 +32,7 @@ export default function ConcorsoENPage() {
           <div style={{ display: "grid", gap: 80, alignItems: "start" }} className="grid-2col-sidebar">
             <div>
               <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 16, overflow: "hidden", boxShadow: "var(--shadow-xl)", marginBottom: 48 }}>
-                <Image src="/images/concorso.webp" alt="A Passioni in Music" fill
+                <Image src="/images/concorso-en.webp" alt="A Passioni in Music" fill
                     sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover" }} priority />
               </div>
               <div className="prose">

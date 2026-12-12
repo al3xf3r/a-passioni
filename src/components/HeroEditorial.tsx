@@ -4,17 +4,23 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera } from "lucide-react";
+import { NEXT_EVENT } from "@/lib/event";
 
-const TARGET = new Date("March 21, 2027 15:00:00");
+const START = new Date(NEXT_EVENT.start).getTime();
+const END = START + NEXT_EVENT.durationHours * 3600 * 1000;
 
-function getTimeLeft() {
-  const diff = TARGET.getTime() - Date.now();
-  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+type Phase = "before" | "live" | "after";
+
+function getState() {
+  const now = Date.now();
+  const phase: Phase = now < START ? "before" : now < END ? "live" : "after";
+  const diff = Math.max(0, START - now);
   return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-    minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
-    seconds: Math.floor((diff % (1000 * 60)) / 1000),
+    phase,
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff % 86400000) / 3600000),
+    minutes: Math.floor((diff % 3600000) / 60000),
+    seconds: Math.floor((diff % 60000) / 1000),
   };
 }
 
@@ -29,17 +35,21 @@ type Copy = {
   href2: string;
   next: string;
   dateLabel: string;
+  liveLabel: string;
+  liveText: string;
+  afterLabel: string;
+  afterText: string;
   units: [string, string, string, string];
   alt: string;
 };
 
 export default function HeroEditorial({ copy }: { copy: Copy }) {
-  const [time, setTime] = useState(getTimeLeft());
+  const [time, setTime] = useState(getState());
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     setLoaded(true);
-    const t = setInterval(() => setTime(getTimeLeft()), 1000);
+    const t = setInterval(() => setTime(getState()), 1000);
     return () => clearInterval(t);
   }, []);
 
@@ -80,10 +90,15 @@ export default function HeroEditorial({ copy }: { copy: Copy }) {
       <div className="ed-strip">
         <div className="container ed-strip-inner">
           <div>
-            <div className="ed-strip-label">{copy.next}</div>
-            <div className="ed-strip-date">{copy.dateLabel}</div>
+            <div className="ed-strip-label">
+              {time.phase === "live" && <span className="ed-live-dot" aria-hidden="true" />}
+              {time.phase === "before" ? copy.next : time.phase === "live" ? copy.liveLabel : copy.afterLabel}
+            </div>
+            <div className="ed-strip-date">
+              {time.phase === "before" ? copy.dateLabel : time.phase === "live" ? copy.liveText : copy.afterText}
+            </div>
           </div>
-          {loaded && (
+          {loaded && time.phase === "before" && (
             <div className="ed-count" aria-label={copy.next}>
               {values.map((v, i) => (
                 <div key={i} className="ed-count-unit">
@@ -117,11 +132,13 @@ export default function HeroEditorial({ copy }: { copy: Copy }) {
         .ed-hero-photo { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; background: #14383a; }
         .ed-strip { background: #14100f; border-top: 1px solid rgba(255,255,255,0.12); }
         .ed-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 26px; }
+        .ed-live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #e5484d; margin-right: 10px; vertical-align: middle; animation: edPulse 1.4s infinite; }
+        @keyframes edPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
         .ed-strip-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-primary-light); }
-        .ed-strip-date { font-family: var(--font-display); font-size: 1.9rem; margin-top: 4px; color: #f7f4ef; }
+        .ed-strip-date { font-variant-numeric: lining-nums; font-family: var(--font-display); font-size: 1.9rem; margin-top: 4px; color: #f7f4ef; }
         .ed-count { display: flex; gap: 32px; align-items: baseline; }
         .ed-count-unit { display: flex; align-items: baseline; gap: 8px; }
-        .ed-count-value { font-family: var(--font-display); font-size: 3rem; font-weight: 500; line-height: 1; color: #f7f4ef; }
+        .ed-count-value { font-variant-numeric: lining-nums tabular-nums; font-family: var(--font-display); font-size: 3rem; font-weight: 500; line-height: 1; color: #f7f4ef; }
         .ed-count-label { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #bdb7ae; }
 
         @media (max-width: 900px) {

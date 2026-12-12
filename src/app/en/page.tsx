@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+import { EventJsonLd } from "@/components/JsonLd";
+import YouTubeLite from "@/components/YouTubeLite";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Camera, Heart, Users } from "lucide-react";
@@ -7,7 +10,8 @@ import HistoryTimeline from "@/components/HistoryTimeline";
 import MobileCtaBar from "@/components/MobileCtaBar";
 
 export const metadata: Metadata = {
-  title: "A Passioni – Passion of Christ in Francavilla di Sicilia",
+  alternates: pageAlternates("/", "en"),
+  title: { absolute: "A Passioni · Passion of Christ in Francavilla di Sicilia" },
   description: "A Passioni celebrates the Passion of Christ in Francavilla di Sicilia, Sicily. Discover events, traditions and our photo archive.",
 };
 
@@ -39,7 +43,7 @@ const events = [
   },
   {
     title: "Summer Passion",
-    date: "Summer 2025",
+    date: "Every summer",
     description: "An experiential journey in three moments: local street food, Sicilian storytelling, and the Representation of the Passion with video projections.",
     href: "/en/eventi/passione-destate",
     image: "/images/galleria/1b.webp",
@@ -49,7 +53,7 @@ const events = [
     date: "Music competition",
     description: "A competition open to musicians and composers to create the official music for the Sacred Representation. Tradition meets contemporary creation.",
     href: "/en/eventi/concorso",
-    image: "/images/concorso.webp",
+    image: "/images/concorso-en.webp",
   },
 ];
 
@@ -67,6 +71,7 @@ export default function ENHomePage() {
   return (
     <>
       <HeroCarouselEN />
+      <EventJsonLd lang="en" />
 
       {/* WHO WE ARE */}
       <section style={{ padding: "var(--section-py) 0", background: "var(--color-bg)" }}>
@@ -125,11 +130,7 @@ export default function ENHomePage() {
             <span className="section-tag">Video</span>
             <h2>The Representation in images</h2>
           </div>
-          <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: 16, overflow: "hidden", boxShadow: "var(--shadow-xl)" }}>
-            <iframe src="https://www.youtube.com/embed/HP3MLFuIrDs?si=x42fnSZf2oL2kj6g" title="Representation of the Passion of Christ – A Passioni"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
-              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }} />
-          </div>
+          <YouTubeLite id="HP3MLFuIrDs" title="Representation of the Passion of Christ, A Passioni" playLabel="Play the video" />
           <div style={{ textAlign: "center", marginTop: 32 }}>
             <a href="https://www.youtube.com/@AssociazioneaPASSIONI" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               Watch more on YouTube <ArrowRight size={16} />
@@ -176,7 +177,7 @@ export default function ENHomePage() {
               <span style={{ display: "inline-block", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-primary-light)", marginBottom: 16 }}>Photo Archive</span>
               <h2 style={{ color: "white", marginBottom: 20 }}>Over four decades of history</h2>
               <p style={{ color: "rgba(255,255,255,0.65)", marginBottom: 36, lineHeight: 1.75 }}>
-                From the historic editions of 1985 and 1987 to the modern representations of 2023, 2024 and 2025. A photographic archive telling the evolution of a centuries-old tradition through faces, costumes and places.
+                From the historic editions of 1985 and 1987 to the modern representations from 2023 to 2026. A photographic archive telling the evolution of a centuries-old tradition through faces, costumes and places.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 {galleryYears.map(({ year, href }) => (

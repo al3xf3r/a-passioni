@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/eventi/passione-destate"),
   title: "Passione d'Estate",
   description:
-    'Il 3 agosto 2025 torna "Apericena c\'a Passioni" – un percorso esperienziale tra gastronomia, narrazione e spiritualità a Francavilla di Sicilia.',
+    'Ogni estate torna "Apericena c\'a Passioni": un percorso esperienziale tra gastronomia, narrazione e spiritualità a Francavilla di Sicilia.',
 };
 
 const momenti = [
@@ -53,17 +55,17 @@ export default function PassioneDestatePage() {
         <div className="container">
           <div style={{ display: "grid", gap: 64, alignItems: "center", marginBottom: 80 }} className="grid-2col">
             <div>
-              <span className="section-tag">3 Agosto 2025</span>
+              <span className="section-tag">Ogni estate</span>
               <h2 style={{ marginBottom: 8 }}>Apericena c&apos;a Passioni</h2>
               <div className="section-divider" />
               <p style={{ marginBottom: 16 }}>
-                Il 3 agosto 2025 torna un evento che celebra l&apos;identità culturale e il patrimonio spirituale del territorio.
+                Ogni estate torna un evento che celebra l&apos;identità culturale e il patrimonio spirituale del territorio.
               </p>
               <p style={{ marginBottom: 16 }}>
                 Francavilla di Sicilia si prepara ad accogliere una delle serate più significative dell&apos;estate: &ldquo;Apericena c&apos;a Passioni&rdquo;, un appuntamento che unisce tradizione gastronomica, memoria collettiva e spiritualità in un contesto carico di autenticità.
               </p>
               <p style={{ marginBottom: 32 }}>
-                L&apos;evento si terrà a partire dalle ore 20:00 nel Parco suburbano Madonna Gala, sulle sponde del fiume San Paolo, un luogo molto caro ai Francavillesi, ricco di passione e storia.
+                L&apos;evento si svolge a partire dalle ore 20:00 nel Parco suburbano Madonna Gala, sulle sponde del fiume San Paolo, un luogo molto caro ai Francavillesi, ricco di passione e storia.
               </p>
               <div style={{
                 display: "flex",
@@ -75,8 +77,8 @@ export default function PassioneDestatePage() {
                 border: "1px solid var(--color-border)",
               }}>
                 <div>
-                  <div style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-text-muted)", marginBottom: 4 }}>Data</div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 600, color: "var(--color-dark)" }}>3 Agosto 2025</div>
+                  <div style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-text-muted)", marginBottom: 4 }}>Ultima edizione</div>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 600, color: "var(--color-dark)" }}>2 agosto 2026</div>
                 </div>
                 <div style={{ width: 1, background: "var(--color-border)" }} />
                 <div>
@@ -167,7 +169,7 @@ export default function PassioneDestatePage() {
               L&apos;evento è promosso dall&apos;Associazione &ldquo;A Passioni&rdquo;, con il sostegno dell&apos;Amministrazione Comunale di Francavilla di Sicilia e della Pro Loco Pro Francavilla. Un gesto collettivo di cura e valorizzazione del territorio, un atto d&apos;amore verso la propria storia e il proprio futuro.
             </p>
             <p style={{ color: "rgba(255,255,255,0.7)", marginTop: 16, fontFamily: "var(--font-display)", fontSize: "1.1rem", fontStyle: "italic" }}>
-              3 agosto 2025 – Una serata per lasciarsi coinvolgere dalla forza della tradizione.
+              Una serata per lasciarsi coinvolgere dalla forza della tradizione.
             </p>
           </div>
         </div>

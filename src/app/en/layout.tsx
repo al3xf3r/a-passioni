@@ -74,6 +74,8 @@ export const metadata: Metadata = {
 export default function ENLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* Le pagine inglesi condividono il layout radice (lang="it"): qui correggiamo la lingua del documento */}
+      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.lang='en'" }} />
       <NavbarEN />
       <main>{children}</main>
       <FooterEN />

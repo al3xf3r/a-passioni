@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { cormorant, jost } from "./fonts";
+import { OrganizationJsonLd } from "@/components/JsonLd";
 
 const BASE_URL = "https://www.associazioneapassioni.com";
 const OG_IMAGE = `${BASE_URL}/images/og-passioni.jpg`;
@@ -47,14 +49,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it">
+    <html lang="it" className={`${cormorant.variable} ${jost.variable}`}>
       <head>
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body>{children}</body>
+      <body>
+        <OrganizationJsonLd />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Landmark } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/contatti"),
   title: "Contatti",
   description:
     "Contatta l'Associazione A Passioni di Francavilla di Sicilia. Telefoni, email e indirizzo sede.",

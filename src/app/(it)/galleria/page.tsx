@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/galleria"),
   title: "Archivio Fotografico",
   description:
     "L'archivio fotografico dell'Associazione A Passioni: quattro decenni di Sacra Rappresentazione della Passione di Cristo a Francavilla di Sicilia.",
