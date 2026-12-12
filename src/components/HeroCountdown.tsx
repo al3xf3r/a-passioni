@@ -15,7 +15,7 @@ function getTimeLeft(target: Date) {
   };
 }
 
-const TARGET = new Date("March 21, 2027 17:00:00");
+const TARGET = new Date("March 21, 2027 15:00:00");
 
 export default function HeroCountdown() {
   const [time, setTime] = useState<ReturnType<typeof getTimeLeft>>(null);
