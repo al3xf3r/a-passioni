@@ -126,8 +126,8 @@ export default function HeroEditorial({ copy }: { copy: Copy }) {
 
         @media (max-width: 900px) {
           .ed-hero { padding-top: 84px; }
-          .ed-hero-main { grid-template-columns: 1fr; gap: 28px; padding-bottom: 36px; }
-          .ed-hero-photo { order: -1; aspect-ratio: 1 / 1; }
+          .ed-hero-main { grid-template-columns: 1fr; gap: 20px; padding-bottom: 24px; }
+          .ed-hero-photo { order: -1; aspect-ratio: 16 / 10; }
           .ed-cta-row { display: none; }
           .ed-text { margin-bottom: 0; }
           .ed-strip-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
